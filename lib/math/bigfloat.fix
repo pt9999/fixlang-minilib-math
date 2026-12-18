@@ -27,12 +27,12 @@ import Minilib.Math.BigNat::{
 import Minilib.Text.StringEx::{pad_left, split_first, to_lower};
 import Std::{
     loop, Add, Bool, Div, Eq, ErrMsg, F64, FromString, I64, LessThan, LessThanOrEq, Mul, Neg, One, 
-    Option, Result, String, Sub, ToString, U64, Zero, Add::add, 
+    Option, Result, String, Sub, ToF64, ToString, U64, Zero, Add::add, 
     Array::{@, @size, append, fill, get_sub, set}, Debug::debug_eprintln, F64::abs, 
     FromString::from_string, LessThan::max, LoopState::{break, continue}, Monad::pure, Neg::neg, 
     Option::{as_some, as_some_or, is_some, none, some}, Result::ok, String::{@size, get_bytes, get_sub}, 
     ToF64::f64, ToI64::i64, ToString::to_string, ToU32::u32, ToU64::u64, U32::{bit_and, shift_right}, 
-    U64::{bit_and, shift_right}, Zero::zero, ToF64, F64
+    U64::{bit_and, shift_right}, Zero::zero
 };
 
 // Arbitrary-precision floating point number.

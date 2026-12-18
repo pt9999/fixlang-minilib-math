@@ -1,14 +1,17 @@
 module MontgomeryTest;
 
-import Minilib.Common.Assert;
-import Minilib.Math.BigInt;
-import Minilib.Math.BigNat;
-import Minilib.Math.Euclid;
-import Minilib.Math.Types;
-import Minilib.Math.Montgomery;
-import Minilib.Text.Hex;
-import Minilib.Testing.UnitTest;
-import Minilib.Trait.Traversable;
+import Minilib.Math.BigInt::{from_I64, BigInt};
+import Minilib.Math.Montgomery::{
+    Mont, MontScheme, Montgomery, Mont::{from_BigInt, to_BigInt}, MontScheme::{get_modulus, make}, 
+    Montgomery::{from_BigInt, is_mont, is_no_mont, make, nonneg, to_BigInt}
+};
+import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, make_test, run_test_driver, TestCase};
+import Minilib.Text.Hex::FromStringHex::from_string_hex;
+import Minilib.Trait.Traversable::foreach_m;
+import Std::{
+    undefined, Array, ErrMsg, IO, Result, String, U8, FromBytes::from_bytes, FromString::from_string, 
+    Iterator::range, Monad::pure, Result::as_ok, Zero::zero
+};
 
 namespace ECInt {
     from_string_hex: String -> Result ErrMsg BigInt;

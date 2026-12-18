@@ -2,9 +2,8 @@ module BigintTest;
 
 import Minilib.Common.TimeEx::timeit;
 import Minilib.Math.BigInt::{
-    bit_length, cmp, from_I64, from_U64, generate_bigint, generate_bigint_range, is_even, 
-    is_negative, is_odd, is_positive, is_zero, make, shift_left, shift_right, BigInt, 
-    BigInt::{@nat, @sign}
+    bit_length, cmp, from_I64, from_U64, generate_bigint, generate_bigint_range, is_even, is_negative, 
+    is_odd, is_positive, is_zero, make, shift_left, shift_right, BigInt, BigInt::{@nat, @sign}
 };
 import Minilib.Monad.State::run_state;
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, run_test_driver, TestCase, TestCase::empty};

@@ -9,11 +9,15 @@
 //
 module Minilib.Math.Montgomery;
 
-import Minilib.Common.Assert;
-import Minilib.Math.BigInt;
-import Minilib.Math.BigNat;
-import Minilib.Math.Euclid;
-import Minilib.Math.Types;
+import Minilib.Common.Assert::assert_lazy;
+import Minilib.Math.BigInt::{from_I64, is_negative, make, shift_left, BigInt, BigInt::{@nat, @sign}};
+import Minilib.Math.BigNat::{_log2_base, _zero};
+import Minilib.Math.Euclid::extended_euclid;
+import Std::{
+    Add, Array, Div, Eq, I64, Mul, Neg, One, Sub, ToString, U32, U64, Zero, Add::add, 
+    Array::{@size, append, fill, get_sub, truncate}, Div::div, Mul::mul, One::one, Sub::sub, ToI64::i64, 
+    ToString::to_string, Zero::zero
+};
 
 // Montgomery scheme, which contains several parameters for Montgomery arithmetic.
 type MontScheme = unbox struct {

@@ -20,11 +20,11 @@ import Minilib.Math.Types::{DivMod, DivMod::divmod};
 import Minilib.Monad.Random::{MonadRandom, MonadRandomIF::random_U64};
 import Std::{
     loop, loop_m, Add, Array, Bool, Div, Eq, FromBytes, FromString, I64, LessThan, LessThanOrEq, Mul, 
-    Neg, One, Rem, Sub, ToBytes, ToString, U32, U64, Zero, Add::add, 
+    Neg, One, Rem, Sub, ToBytes, ToI64, ToString, U32, U64, Zero, Add::add, 
     Array::{@, @size, append, fill, from_map, get_sub, pop_back, push_back}, I64::bit_and, 
     Iterator::{fold, range}, LoopState::{break, break_m, continue, continue_m}, Monad::pure, Neg::neg, 
     One::one, Result::{err, ok}, String::get_bytes, ToI64::i64, ToU32::u32, ToU64::u64, U32::bit_and, 
-    U64::maximum, Zero::zero, ToI64
+    U64::maximum, Zero::zero
 };
 
 // Arbitrary-precision integer.

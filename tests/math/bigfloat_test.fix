@@ -7,8 +7,8 @@ import Minilib.Math.BigFloat::{
 import Minilib.Math.BigInt::{make, BigInt::{@nat, set_nat}};
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, run_test_driver, TestCase, TestCase::empty};
 import Std::{
-    F64, IO, FromString::from_string, IO::IOFail::from_result, Monad::pure, ToString::to_string, 
-    Tuple3::{@0, @1, @2}, ToF64, ToF64::f64, F64::abs
+    IO, F64::abs, FromString::from_string, IO::IOFail::from_result, Monad::pure, ToF64::f64, 
+    ToString::to_string, Tuple3::{@0, @1, @2}
 };
 
 // TODO: add tests
