@@ -1,8 +1,17 @@
 # Minilib.Math.BigInt
 
-Defined in minilib-math@0.10.0
+Defined in minilib-math@0.11.0
 
 Arbitrary-precision integer.
+
+## Example
+
+```fix
+let a: BigInt =  "106980813634457004906956412".from_string.as_ok;
+let b: BigInt = "-181030386924840221711489090".from_string.as_ok;
+let c: BigInt =  a + b;
+assert_eq(|_| "", "-74049573290383216804532678", c.to_string)
+```
 
 ## Values
 
@@ -14,12 +23,28 @@ Type: `Minilib.Math.BigInt::BigInt -> Minilib.Math.BigInt::BigInt`
 
 `a.abs` returns the absolute value of `a`.
 
+##### Example
+
+```fix
+let a = BigInt::from_I64(-1234567890);
+let n = a.abs.i64;
+assert_eq(|_|"", 1234567890, n)
+```
+
 #### bit_length
 
 Type: `Minilib.Math.BigInt::BigInt -> Std::U64`
 
 Returns the bit length of `a.@nat`, ie. one plus the bit position of most significant `1`.
 Returns 0 if `a` is zero.
+
+##### Example
+
+```fix
+let a = BigInt::from_I64(-0x1234abcd);
+let n = a.bit_length;
+assert_eq(|_|"", 29_U64, n)
+```
 
 #### cmp
 
@@ -39,11 +64,27 @@ Type: `Std::I64 -> Minilib.Math.BigInt::BigInt`
 
 `BigInt::from_I64(i64val)` creates new BigInt object from `i64val`.
 
+##### Example
+
+```fix
+let a = BigInt::from_I64(1234567890);
+let n = a.i64;
+assert_eq(|_|"", 1234567890, n)
+```
+
 #### from_U64
 
 Type: `Std::U64 -> Minilib.Math.BigInt::BigInt`
 
 `BigInt::from_U64(u64val)` creates new BigInt object from `u64val`.
+
+##### Example
+
+```fix
+let a = BigInt::from_U64(1234567890_U64);
+let n = a.i64;
+assert_eq(|_|"", 1234567890, n)
+```
 
 #### generate_bigint
 
@@ -56,12 +97,6 @@ Type: `[m : Minilib.Monad.Random::MonadRandom] Std::I64 -> m Minilib.Math.BigInt
 Type: `[m : Minilib.Monad.Random::MonadRandom] Minilib.Math.BigInt::BigInt -> Minilib.Math.BigInt::BigInt -> m Minilib.Math.BigInt::BigInt`
 
 `generate_bigint_range(begin, end)` generates a random BigInt `r` such that `begin <= r && r < end`.
-
-#### i64
-
-Type: `Minilib.Math.BigInt::BigInt -> Std::I64`
-
-Converts BigInt to I64. If overflow, it produces unexpected result.
 
 #### is_even
 
@@ -99,6 +134,14 @@ Type: `Std::I64 -> Std::Array Std::U32 -> Minilib.Math.BigInt::BigInt`
 
 `BigInt::make(sign, nat)` creates new BigInt object.
 
+##### Example
+
+```fix
+let a = BigInt::make(-1, [0x76543210_U32, 0x7edcba98_U32]);
+let n = a.i64;
+assert_eq(|_|"", -0x7edcba9876543210, n)
+```
+
 #### repeat_by_BigInt
 
 Type: `(a -> a -> a) -> a -> a -> Minilib.Math.BigInt::BigInt -> a`
@@ -112,11 +155,27 @@ Type: `Std::U64 -> Minilib.Math.BigInt::BigInt -> Minilib.Math.BigInt::BigInt`
 
 Shifts `@nat` to left. NOTE `@sign` does not affect at all.
 
+##### Example
+
+```fix
+let a = BigInt::from_I64(-0xabcd);
+let n = a.shift_left(16_U64).i64;
+assert_eq(|_|"", -0xabcd0000, n)
+```
+
 #### shift_right
 
 Type: `Std::U64 -> Minilib.Math.BigInt::BigInt -> Minilib.Math.BigInt::BigInt`
 
 Shifts `@nat` to right. NOTE `@sign` does not affect at all.
+
+##### Example
+
+```fix
+let a = BigInt::from_I64(-0xabcdef12);
+let n = a.shift_right(16_U64).i64;
+assert_eq(|_|"", -0xabcd, n)
+```
 
 #### two
 
@@ -190,6 +249,10 @@ NOTE: -8 % 3 == -2, as with the Fix language.
 ### impl `Minilib.Math.BigInt::BigInt : Std::ToBytes`
 
 NOTE: Unneeded zeros might be placed at the beginning
+
+### impl `Minilib.Math.BigInt::BigInt : Std::ToI64`
+
+Converts BigInt to I64. If overflow, it produces unexpected result.
 
 ### impl `Minilib.Math.BigInt::BigInt : Std::ToString`
 

@@ -1,10 +1,24 @@
 # Minilib.Math.Modular
 
-Defined in minilib-math@0.10.0
+Defined in minilib-math@0.11.0
 
 This is an arithmetic with a modulus (modulo), for example `2 * 5 = 10 = 3 (mod 7)`.
 
 For details, see [Wikipedia: Modular Arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic).
+
+## Example
+
+```fix
+import Minilib.Math.Modular;
+import Minilib.Math.Polynomial;
+let m: Polynomial I64 = Polynomial::make $ [1, 0, 1];    //        x^2      + 1
+let a: Polynomial I64 = Polynomial::make $ [4, 3, 2, 1]; // x^3 + 2x^2 + 3x + 4
+let b: Polynomial I64 = Polynomial::make $ [0, 1];       //               x
+let a: Modular (Polynomial I64) = Modular::make(a, m);   // x^3 + 2x^2 + 3x + 4 mod x^2 + 1
+let b: Modular (Polynomial I64) = Modular::make(b, m);   //               x     mod x^2 + 1
+let c = a * b;                                           //              2x - 2 mod x^2 + 1
+assert_eq(|_|"", Polynomial::make $ [-2, 2], c.@value)
+```
 
 ## Values
 

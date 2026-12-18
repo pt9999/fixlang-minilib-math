@@ -1,8 +1,17 @@
 # Minilib.Math.Rational
 
-Defined in minilib-math@0.10.0
+Defined in minilib-math@0.11.0
 
 Rational number arithmetic, for example `1/2 + 1/3 = 5/6`.
+
+## Example
+
+```fix
+let a: Rational I64 = Rational::make(1, 2);      // 1/2
+let b: Rational I64 = Rational::make(1, 3);      // 1/3
+let c = a + b;                                   // 5/6
+assert_eq(|_|"", Rational::make(5, 6), c)
+```
 
 ## Values
 

@@ -1,8 +1,20 @@
 # Minilib.Math.Polynomial
 
-Defined in minilib-math@0.10.0
+Defined in minilib-math@0.11.0
 
 Polynomial of one variable, for example `x^2 + 2x + 1`. The coefficients can be any ring.
+
+## Example
+
+```fix
+import Minilib.Math.Modular;
+import Minilib.Math.Polynomial;
+let mod3: I64 -> Modular I64 = |i| Modular::make(i, 3);
+let a: Polynomial (Modular I64) = Polynomial::make $ [1.mod3, 2.mod3];         // 2x + 1 mod 3
+let b: Polynomial (Modular I64) = Polynomial::make $ [2.mod3, 0.mod3, 1.mod3]; // x^2 + 2 mod 3
+let c = a * b;   // 2x^3 + x^2 + 4x + 2 == 2x^3 + x^2 + x + 2 mod 3
+assert_eq(|_|"", Polynomial::make $ [2.mod3, 1.mod3, 1.mod3, 2.mod3], c)
+```
 
 ## Values
 
@@ -53,6 +65,17 @@ For example, `Polynomial::make([1,2,3])` makes a polynomial `3x^2 + 2x + 1`.
 For polynomials with degree greater than zero, the coefficient array is
 truncated so that the coefficient of highest degree is not zero.
 
+##### Parameters
+
+- `coeff`: coeffcients in ascending order of degrees
+
+##### Example
+
+```fix
+let a = Polynomial::make([1, 2, 3]);
+assert_eq(|_|"", "3x^2 + 2x + 1", a.to_string)
+```
+
 #### polynomial
 
 Type: `[a : Minilib.Math.Types::Ring] Std::Array a -> Minilib.Math.Polynomial::Polynomial a`
@@ -100,6 +123,15 @@ Type: `Std::Array a`
 
 ### impl `Minilib.Math.Polynomial::Polynomial : Std::Functor`
 
+Maps each coefficient with the specified function.
+
+#### Example
+
+```fix
+let a: Polynomial I64 = Polynomial::make $ [1, 2, 3, 4];
+assert_eq(|_|"", "5x^3 + 4x^2 + 3x + 2", a.map(add(1)).to_string)
+```
+
 ### impl `[a : Minilib.Math.Types::Field] Minilib.Math.Polynomial::Polynomial a : Minilib.Math.Types::DivMod`
 
 `divmod(num, den)` calculates a quotient `quo = num / den`
@@ -129,5 +161,18 @@ this function may return an incorrect result.
 ### impl `[a : Minilib.Math.Types::Ring] Minilib.Math.Polynomial::Polynomial a : Std::Sub`
 
 ### impl `[a : Minilib.Math.Types::Ring, a : Std::ToString] Minilib.Math.Polynomial::Polynomial a : Std::ToString`
+
+Converts a polynomial to a string with simplification.
+
+#### Example
+
+```fix
+let a: Polynomial I64 = Polynomial::make $ [0, 3, 1, 1];
+assert_eq(|_|"", "x^3 + x^2 + 3x", a.to_string);;
+let a: Polynomial I64 = Polynomial::make $ [0, 1];
+assert_eq(|_|"", "x", a.to_string);;
+let a: Polynomial I64 = Polynomial::make $ [0];
+assert_eq(|_|"", "0", a.to_string)
+```
 
 ### impl `[a : Minilib.Math.Types::Ring] Minilib.Math.Polynomial::Polynomial a : Std::Zero`
