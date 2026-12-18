@@ -1,6 +1,8 @@
 ## 0.11.0
 ### Added
 - Added Minilib.Math.Montgomery.
+### Changed
+- Minilib.Math.BigInt: Changed `BigInt::i64` to `ToI64::i64`. Added some doctests.
 
 ## 0.10.0
 ### Changed

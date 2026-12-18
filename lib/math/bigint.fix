@@ -1,4 +1,12 @@
 // Arbitrary-precision integer.
+//
+// # Examples
+// ```fix
+// let a: BigInt =  "106980813634457004906956412".from_string.as_ok;
+// let b: BigInt = "-181030386924840221711489090".from_string.as_ok;
+// let c: BigInt =  a + b;
+// assert_eq(|_| "", "-74049573290383216804532678", c.to_string)
+// ```
 module Minilib.Math.BigInt;
 
 import Minilib.Common.Assert::assert_lazy;
@@ -16,7 +24,7 @@ import Std::{
     Array::{@, @size, append, fill, from_map, get_sub, pop_back, push_back}, I64::bit_and, 
     Iterator::{fold, range}, LoopState::{break, break_m, continue, continue_m}, Monad::pure, Neg::neg, 
     One::one, Result::{err, ok}, String::get_bytes, ToI64::i64, ToU32::u32, ToU64::u64, U32::bit_and, 
-    U64::maximum, Zero::zero
+    U64::maximum, Zero::zero, ToI64
 };
 
 // Arbitrary-precision integer.
@@ -26,6 +34,13 @@ type BigInt = unbox struct {
 };
 
 // `BigInt::make(sign, nat)` creates new BigInt object.
+//
+// # Examples
+// ```fix
+// let a = BigInt::make(-1, [0x76543210_U32, 0x7edcba98_U32]);
+// let n = a.i64;
+// assert_eq(|_|"", -0x7edcba9876543210, n)
+// ```
 make: I64 -> Array U32 -> BigInt;
 make = |sign, nat| (
     assert_lazy(|_| "invalid nat", nat.@size > 0) $ |_|
@@ -43,16 +58,37 @@ make = |sign, nat| (
 );
 
 // `a.abs` returns the absolute value of `a`.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_I64(-1234567890);
+// let n = a.abs.i64;
+// assert_eq(|_|"", 1234567890, n)
+// ```
 abs: BigInt -> BigInt;
 abs = |a| a.set_sign(1);
 
 // `BigInt::from_U64(u64val)` creates new BigInt object from `u64val`.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_U64(1234567890_U64);
+// let n = a.i64;
+// assert_eq(|_|"", 1234567890, n)
+// ```
 from_U64: U64 -> BigInt;
 from_U64 = |u64val| (
     BigInt::make(1, BigNat::_from_u64(u64val))
 );
 
 // `BigInt::from_I64(i64val)` creates new BigInt object from `i64val`.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_I64(1234567890);
+// let n = a.i64;
+// assert_eq(|_|"", 1234567890, n)
+// ```
 from_I64: I64 -> BigInt;
 from_I64 = |i64val| (
     let (sign, u64val) = if i64val < 0 { 
@@ -64,11 +100,12 @@ from_I64 = |i64val| (
 );
 
 // Converts BigInt to I64. If overflow, it produces unexpected result.
-i64: BigInt -> I64;
-i64 = |a| (
-    let u64val = a.@nat._to_u64;
-    u64val.i64 * a.@sign
-);
+impl BigInt: ToI64 {
+    i64 = |a| (
+        let u64val = a.@nat._to_u64;
+        u64val.i64 * a.@sign
+    );
+}
 
 // `BigInt::cmp(a,b)` returns 1 if `a > b`, -1 if `a < b`, 0 if `a == b`.
 cmp: BigInt -> BigInt -> I64;
@@ -91,12 +128,26 @@ divmod_by_two = |a| (
 );
 
 // Shifts `@nat` to left. NOTE `@sign` does not affect at all.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_I64(-0xabcd);
+// let n = a.shift_left(16_U64).i64;
+// assert_eq(|_|"", -0xabcd0000, n)
+// ```
 shift_left: U64 -> BigInt -> BigInt;
 shift_left = |shift, a| (
     a.mod_nat(_shift_left(shift))
 );
 
 // Shifts `@nat` to right. NOTE `@sign` does not affect at all.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_I64(-0xabcdef12);
+// let n = a.shift_right(16_U64).i64;
+// assert_eq(|_|"", -0xabcd, n)
+// ```
 shift_right: U64 -> BigInt -> BigInt;
 shift_right = |shift, a| (
     a.mod_nat(_shift_right(shift))
@@ -112,6 +163,13 @@ _bitand_I64 = |i64val, a| (
 
 // Returns the bit length of `a.@nat`, ie. one plus the bit position of most significant `1`.
 // Returns 0 if `a` is zero.
+//
+// # Examples
+// ```fix
+// let a = BigInt::from_I64(-0x1234abcd);
+// let n = a.bit_length;
+// assert_eq(|_|"", 29_U64, n)
+// ```
 bit_length: BigInt -> U64;
 bit_length = |a| (
     a.@nat._bit_length
