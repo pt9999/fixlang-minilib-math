@@ -32,7 +32,7 @@ import Std::{
     FromString::from_string, LessThan::max, LoopState::{break, continue}, Monad::pure, Neg::neg, 
     Option::{as_some, as_some_or, is_some, none, some}, Result::ok, String::{@size, get_bytes, get_sub}, 
     ToF64::f64, ToI64::i64, ToString::to_string, ToU32::u32, ToU64::u64, U32::{bit_and, shift_right}, 
-    U64::{bit_and, shift_right}, Zero::zero
+    U64::{bit_and, shift_right}, Zero::zero, ToF64, F64
 };
 
 // Arbitrary-precision floating point number.
@@ -85,16 +85,17 @@ from_F64 = |f64val| (
 );
 
 // Converts BigFloat to F64. If BigFloat is out of range of F64, unexpected result is returned.
-f64: BigFloat -> F64;
-f64 = |a| (
-    if a.is_zero { 0.0 };
-    let a = a.set_prec(53);
-    assert_lazy(|_| "invalid nat size", a.@int.@nat.@size <= 2) $ |_|
-    let u64val = a.@int.@nat._to_u64;
-    let sign = a.@int.@sign;
-    let f64val = sign.f64 * u64val.f64 * 2.0.Math::pow(a.@exp.f64);
-    f64val
-);
+impl BigFloat: ToF64 {
+    f64 = |a| (
+        if a.is_zero { 0.0 };
+        let a = a.set_prec(53);
+        assert_lazy(|_| "invalid nat size", a.@int.@nat.@size <= 2) $ |_|
+        let u64val = a.@int.@nat._to_u64;
+        let sign = a.@int.@sign;
+        let f64val = sign.f64 * u64val.f64 * 2.0.Math::pow(a.@exp.f64);
+        f64val
+    );
+}
 
 // Gets the precision of a BigFloat in base 10.
 // It calls `get_prec()` and converts the precision from base 2.

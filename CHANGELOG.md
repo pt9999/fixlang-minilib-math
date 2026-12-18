@@ -5,6 +5,7 @@
 - fixproj.toml: Bumped `fix_version` to 1.7.0. Depends on minilib-common@0.15.2,
   math@2.0.2.
 - Minilib.Math.BigInt: Changed `BigInt::i64` to `ToI64::i64`.
+- Minilib.Math.BigFloat: Changed `BigFloat::f64` to `ToF64::f64`.
 - Updated document comments and added some doctests.
 
 ## 0.10.0

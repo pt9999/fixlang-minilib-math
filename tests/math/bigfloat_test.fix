@@ -8,11 +8,24 @@ import Minilib.Math.BigInt::{make, BigInt::{@nat, set_nat}};
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, run_test_driver, TestCase, TestCase::empty};
 import Std::{
     F64, IO, FromString::from_string, IO::IOFail::from_result, Monad::pure, ToString::to_string, 
-    Tuple3::{@0, @1, @2}
+    Tuple3::{@0, @1, @2}, ToF64, ToF64::f64, F64::abs
 };
 
 // TODO: add tests
 
+test_f64: TestCase;
+test_f64 = (
+    make_table_test("test_f64",
+        [
+            (([0xB82A0B09_U32, 0x587E6997_U32, 0xc_U32], -64), 12.345678901234, 1.0e-10),
+        ],
+        |((nat, exp), expect, tolerance)|
+        let sign = 1;
+        let a = BigFloat::make(BigInt::make(sign, nat), exp);
+        let f = a.f64;
+        assert_true("tolerance", (f - expect).abs < tolerance)
+    )
+);
 
 test_get_prec: TestCase;
 test_get_prec = (
@@ -178,6 +191,7 @@ test_sqrt = (
 main: IO ();
 main = (
     [
+        test_f64,
         test_get_prec,
         test_set_prec,
         test_from_string,
