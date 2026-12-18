@@ -1,6 +1,6 @@
 // Arbitrary-precision integer.
 //
-// # Examples
+// # Example
 // ```fix
 // let a: BigInt =  "106980813634457004906956412".from_string.as_ok;
 // let b: BigInt = "-181030386924840221711489090".from_string.as_ok;
@@ -35,7 +35,7 @@ type BigInt = unbox struct {
 
 // `BigInt::make(sign, nat)` creates new BigInt object.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::make(-1, [0x76543210_U32, 0x7edcba98_U32]);
 // let n = a.i64;
@@ -59,7 +59,7 @@ make = |sign, nat| (
 
 // `a.abs` returns the absolute value of `a`.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_I64(-1234567890);
 // let n = a.abs.i64;
@@ -70,7 +70,7 @@ abs = |a| a.set_sign(1);
 
 // `BigInt::from_U64(u64val)` creates new BigInt object from `u64val`.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_U64(1234567890_U64);
 // let n = a.i64;
@@ -83,7 +83,7 @@ from_U64 = |u64val| (
 
 // `BigInt::from_I64(i64val)` creates new BigInt object from `i64val`.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_I64(1234567890);
 // let n = a.i64;
@@ -129,7 +129,7 @@ divmod_by_two = |a| (
 
 // Shifts `@nat` to left. NOTE `@sign` does not affect at all.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_I64(-0xabcd);
 // let n = a.shift_left(16_U64).i64;
@@ -142,7 +142,7 @@ shift_left = |shift, a| (
 
 // Shifts `@nat` to right. NOTE `@sign` does not affect at all.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_I64(-0xabcdef12);
 // let n = a.shift_right(16_U64).i64;
@@ -164,7 +164,7 @@ _bitand_I64 = |i64val, a| (
 // Returns the bit length of `a.@nat`, ie. one plus the bit position of most significant `1`.
 // Returns 0 if `a` is zero.
 //
-// # Examples
+// # Example
 // ```fix
 // let a = BigInt::from_I64(-0x1234abcd);
 // let n = a.bit_length;
