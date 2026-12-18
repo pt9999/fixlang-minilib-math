@@ -1,3 +1,7 @@
+## 0.11.0
+### Added
+- Added Minilib.Math.Montgomery.
+
 ## 0.10.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.6.0. Depends on minilib-common@0.15.0,

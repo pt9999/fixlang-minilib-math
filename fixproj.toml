@@ -1,6 +1,6 @@
 [general]
 name = "minilib-math"
-version = "0.10.0"
+version = "0.11.0-alpha.1"
 fix_version = "1.6.0"
 authors = ["pt9999"]
 license = "MIT"
@@ -14,6 +14,7 @@ files = [
     "lib/math/complex.fix",
     "lib/math/euclid.fix",
     "lib/math/modular.fix",
+    "lib/math/montgomery.fix",
     "lib/math/polynomial.fix",
     "lib/math/rational.fix",
     "lib/math/ring.fix",
@@ -30,6 +31,7 @@ files = [
     "tests/math/complex_test.fix",
     "tests/math/euclid_test.fix",
     "tests/math/modular_test.fix",
+    "tests/math/montgomery_test.fix",
     "tests/math/polynomial_test.fix",
     "tests/math/rational_test.fix",
     "tests/math/ring_test.fix",

@@ -7,6 +7,7 @@ import ComplexTest::main;
 import EuclidTest::main;
 import Minilib.Testing.UnitTest::{TestSuite, TestSuite::run};
 import ModularTest::main;
+import MontgomeryTest::main;
 import PolynomialTest::main;
 import RationalTest::main;
 import RingTest::main;
@@ -20,6 +21,7 @@ testsuite = [
     ("ComplexTest", ComplexTest::main),
     ("EuclidTest", EuclidTest::main),
     ("ModularTest", ModularTest::main),
+    ("MontgomeryTest", MontgomeryTest::main),
     ("PolynomialTest", PolynomialTest::main),
     ("RationalTest", RationalTest::main),
     ("RingTest", RingTest::main),
