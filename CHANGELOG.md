@@ -2,6 +2,8 @@
 ### Added
 - Added Minilib.Math.Montgomery.
 ### Changed
+- fixproj.toml: Bumped `fix_version` to 1.7.0. Depends on minilib-common@0.15.2,
+  math@2.0.2.
 - Minilib.Math.BigInt: Changed `BigInt::i64` to `ToI64::i64`. Added some doctests.
 
 ## 0.10.0
