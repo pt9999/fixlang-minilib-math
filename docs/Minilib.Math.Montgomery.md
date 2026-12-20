@@ -1,6 +1,6 @@
 # Minilib.Math.Montgomery
 
-Defined in minilib-math@0.11.0
+Defined in minilib-math@0.11.1
 
 Montgomery modular multiplication
 

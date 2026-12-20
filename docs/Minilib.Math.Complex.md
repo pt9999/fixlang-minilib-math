@@ -1,6 +1,6 @@
 # Minilib.Math.Complex
 
-Defined in minilib-math@0.11.0
+Defined in minilib-math@0.11.1
 
 Complex number, for example `1 + 2i`.
 
