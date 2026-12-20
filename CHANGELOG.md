@@ -1,3 +1,8 @@
+## 0.11.1
+### Changed
+- fixproj.toml: Depends on minilib-common@0.16.0, minilib-binary@0.9.0,
+  minilib-monad@0.14.0, minilib-random@0.10.0.
+
 ## 0.11.0
 ### Added
 - Added Minilib.Math.Montgomery.
